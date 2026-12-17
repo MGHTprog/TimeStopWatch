@@ -203,24 +203,27 @@ public class MainActivity extends AppCompatActivity {
             if (audio.matches("[a-f0-9-]+\\.wav")) retainedAudio = new File(getFilesDir(), "recordings/" + audio);
         }
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override public void handleOnBackPressed() {
-                if (fullScreen) { fullScreen = false; buildScreen(); }
-                else if (timer.isRunning()) {
-                    new AlertDialog.Builder(MainActivity.this)
-                            .setTitle("退出计时？").setMessage("退出将暂停当前计时。返回应用后可继续。")
-                            .setNegativeButton("继续计时", null)
-                            .setPositiveButton("暂停并退出", (dialog, which) -> {
-                                timer.pause(SystemClock.elapsedRealtime());
-                                if (recording != null) recording.setPaused(true);
-                                updateDisplay();
-                                moveTaskToBack(true);
-                            }).show();
-                } else {
-                    moveTaskToBack(true);
-                }
-            }
+            @Override public void handleOnBackPressed() { returnToDailyTimers(); }
         });
         buildScreen();
+    }
+
+    private void returnToDailyTimers() {
+        if (fullScreen) {
+            fullScreen = false;
+            buildScreen();
+        } else if (timer.isRunning() || timer.getAccumulated() > 0) {
+            new AlertDialog.Builder(this).setTitle("返回日常计时？")
+                    .setMessage("当前演讲计时还未结束，返回前可先保存本轮记录。")
+                    .setNegativeButton("留在本轮", null)
+                    .setPositiveButton("保存并返回", (dialog, which) -> {
+                        finishSession(false);
+                        finish();
+                    }).show();
+        } else {
+            cancelVoiceStandby();
+            finish();
+        }
     }
 
     private void buildScreen() {
@@ -231,8 +234,8 @@ public class MainActivity extends AppCompatActivity {
         content.setPadding(dp(fullScreen ? 8 : 12), dp(fullScreen ? 8 : 10), dp(fullScreen ? 8 : 12), dp(10));
         FrameLayout.LayoutParams screenSize = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
-        if (!fullScreen && !agendaItems.isEmpty()) {
-            // Long agenda text can expand without pushing timer controls out of reach.
+        if (!fullScreen) {
+            // Keep the back action and controls reachable on short screens and with long agendas.
             ScrollView dashboard = new ScrollView(this);
             dashboard.setFillViewport(true);
             dashboard.addView(content, new ScrollView.LayoutParams(
@@ -242,6 +245,10 @@ public class MainActivity extends AppCompatActivity {
             root.addView(content, screenSize);
         }
         if (!fullScreen) {
+            Button dailyButton = button("‹  返回日常计时", PANEL, MUTED);
+            dailyButton.setOnClickListener(v -> returnToDailyTimers());
+            content.addView(dailyButton, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
             LinearLayout header = row();
             TextView title = label("头马时间官", 22, Color.WHITE);
             title.setTypeface(null, Typeface.BOLD);
@@ -256,7 +263,7 @@ public class MainActivity extends AppCompatActivity {
             settingsButton.setOnClickListener(v -> showSettings());
             LinearLayout.LayoutParams gearSize = new LinearLayout.LayoutParams(dp(50), dp(44));
             header.addView(settingsButton, gearSize);
-            content.addView(header);
+            add(content, header, 6);
             presetLabel = label("", 12, MUTED);
             add(content, presetLabel, 2);
             if (!agendaItems.isEmpty()) addAgendaPanel(content);

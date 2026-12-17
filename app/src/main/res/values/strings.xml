@@ -1,3 +1,30 @@
 <resources>
-    <string name="app_name">头马时间官</string>
+    <string name="app_name">计时器</string>
+    <string name="daily_timers_title">日常计时</string>
+    <string name="daily_stopwatch">秒表</string>
+    <string name="daily_countdown">倒计时</string>
+    <string name="daily_start">开始</string>
+    <string name="daily_pause">暂停</string>
+    <string name="daily_resume">继续</string>
+    <string name="daily_restart">再计一次</string>
+    <string name="daily_reset">重置</string>
+    <string name="daily_running">计时中</string>
+    <string name="daily_paused">已暂停</string>
+    <string name="daily_ready">准备就绪</string>
+    <string name="daily_finished">倒计时结束</string>
+    <string name="daily_countdown_running">倒计时也在运行 · %1$s</string>
+    <string name="daily_stopwatch_running">秒表也在运行</string>
+    <string name="daily_countdown_hint">停留在日常计时页面时，到点响铃。</string>
+    <string name="daily_duration">选择时长</string>
+    <string name="daily_duration_locked">重置后可更改时长</string>
+    <string name="daily_duration_minutes">%1$d 分钟</string>
+    <string name="daily_custom">自定义</string>
+    <string name="daily_custom_title">设置倒计时时长</string>
+    <string name="daily_hours">小时</string>
+    <string name="daily_minutes">分钟</string>
+    <string name="daily_seconds">秒</string>
+    <string name="daily_apply">确定</string>
+    <string name="daily_invalid_duration">请输入大于 0 的时长，分钟和秒应为 0–59。</string>
+    <string name="daily_meeting">演讲与会议</string>
+    <string name="daily_meeting_description">头马举牌 · 议程 · 录音与记录</string>
 </resources>

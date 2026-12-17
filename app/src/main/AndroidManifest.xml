@@ -30,9 +30,8 @@
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
                        android:resource="@xml/file_paths" />
         </provider>
-        <activity
-                android:name=".MainActivity"
-                android:exported="true">
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".DailyTimerActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
 

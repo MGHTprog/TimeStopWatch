@@ -1,0 +1,12 @@
+<resources>
+    <item type="id" name="daily_stopwatch_tab" />
+    <item type="id" name="daily_countdown_tab" />
+    <item type="id" name="daily_clock" />
+    <item type="id" name="daily_status" />
+    <item type="id" name="daily_primary" />
+    <item type="id" name="daily_reset" />
+    <item type="id" name="daily_duration" />
+    <item type="id" name="daily_custom_minutes" />
+    <item type="id" name="daily_custom_seconds" />
+    <item type="id" name="daily_meeting" />
+</resources>
