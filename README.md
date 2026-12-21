@@ -1,6 +1,6 @@
 # TimeStopWatch · 日常计时器
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-blue.svg)](LICENSE)
 
 <img src="design/app-icon.svg" width="108" alt="头马时间官图标" />
 
@@ -91,11 +91,11 @@ adb shell am instrument -w -r -e class com.mght.timestopwatch.TimerDeviceTest co
 
 三色举牌秒表图标使用自有矢量设计。Android 8+ 使用自适应图标，Android 13+ 提供独立单色主题图层，旧版使用 mdpi 至 xxxhdpi 的普通与圆形 PNG。原稿为 `design/app-icon.svg`，运行 `python3 tools/generate_launcher_icons.py` 可重新生成全部图标（需要桌面 JDK）。预览见 [图标预览](docs/images/icon-preview.png)。
 
-## 开源与许可证
+## 源码与许可证
 
-本项目原创代码、图标及工具以 [MIT License](LICENSE) 开源，版权归 MGHTprog。欢迎提交 Issue 和 Pull Request。
+本版本由 MGHTprog 授权的原创代码、图标及工具采用 [GNU General Public License v3.0 only（GPL-3.0-only）](LICENSE)。历史版本的既有授权不变。欢迎提交 Issue 和 Pull Request。
 
-Vosk、中文离线模型、JNA、AndroidX、Material Components 和 Gradle Wrapper 保留各自的许可证，不因本项目使用 MIT 而改变。第三方来源和授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。MIT 和 Apache 2.0 文本也随 APK 打包。
+Vosk、中文离线模型、JNA、AndroidX、Material Components 和 Gradle Wrapper 保留各自的许可证与声明，详见 [第三方组件与授权](THIRD_PARTY_NOTICES.md)。从本版本构建的 APK 内含 GPLv3 和 Apache 2.0 文本；分发时还应按适用条款提供与 APK 对应的完整源码和构建脚本。
 
 项目仓库不包含真实演讲录音、用户文字稿、本机验证日志、设备截图或签名密钥。`app/src/androidTest/assets/mandarin.wav` 是用于测试的中文合成语音，不是真实演讲者的录音。
 
