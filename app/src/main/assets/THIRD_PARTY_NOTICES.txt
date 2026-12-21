@@ -1,6 +1,6 @@
 # 第三方组件与授权
 
-本项目原创部分采用 MIT。以下组件保留原有许可，不能视为已改为 MIT。
+本版本原创部分采用 GPL-3.0-only（见 assets/GPL-3.0.txt）。以下组件保留原有许可及声明。
 
 - Vosk Android 0.3.75：Alpha Cephei，Apache License 2.0。
   源码：https://github.com/alphacep/vosk-api
